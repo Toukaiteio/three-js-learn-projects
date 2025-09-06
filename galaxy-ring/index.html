@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="utf-8">
+		<title>Three.js Project</title>
+		<style>
+			body { margin: 0; overflow: hidden; }
+			canvas { display: block; }
+			#detail-view {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background-color: rgba(0, 0, 0, 0.8);
+				display: none; /* Initially hidden */
+				justify-content: center;
+				align-items: center;
+				color: white;
+				font-family: sans-serif;
+				z-index: 100;
+			}
+			#detail-content {
+				position: relative;
+				background-color: #111;
+				padding: 20px;
+				border-radius: 10px;
+				text-align: center;
+				max-width: 80vw;
+				max-height: 80vh;
+			}
+			#detail-image {
+				max-width: 100%;
+				max-height: 60vh;
+				border: 2px solid white;
+			}
+			#detail-info {
+				margin-top: 15px;
+				font-size: 1.2em;
+			}
+			.nav-button, .close-button {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				background: rgba(0,0,0,0.5);
+				color: white;
+				border: none;
+				font-size: 48px;
+				cursor: pointer;
+				padding: 10px;
+				border-radius: 50%;
+				user-select: none;
+				width: 80px; /* Explicit width */
+				height: 80px; /* Explicit height */
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			.nav-button:hover, .close-button:hover {
+				background: rgba(255,255,255,0.3);
+			}
+			#prev-button { left: -80px; }
+			#next-button { right: -80px; }
+			#close-button {
+				top: -25px;
+				right: -25px;
+				width: 50px;
+				height: 50px;
+				font-size: 24px;
+			}
+			#loading-overlay {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background-color: #222;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				z-index: 200;
+				color: white;
+				font-size: 2em;
+				flex-direction: column;
+			}
+			.spinner {
+				border: 8px solid rgba(255, 255, 255, 0.3);
+				border-top: 8px solid white;
+				border-radius: 50%;
+				width: 60px;
+				height: 60px;
+				animation: spin 1s linear infinite;
+				margin-bottom: 20px;
+			}
+			@keyframes spin {
+				0% { transform: rotate(0deg); }
+				100% { transform: rotate(360deg); }
+			}
+		</style>
+		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	</head>
+	<body>
+		<div id="loading-overlay">
+			<div class="spinner"></div>
+			<p>Loading Galaxy...</p>
+		</div>
+		<div id="detail-view">
+			<div id="detail-content">
+				<img id="detail-image" src="" alt="Detail View">
+				<button id="prev-button" class="nav-button"><i class="material-icons">arrow_back_ios</i></button>
+				<button id="next-button" class="nav-button"><i class="material-icons">arrow_forward_ios</i></button>
+				<button id="close-button" class="close-button"><i class="material-icons">close</i></button>
+			</div>
+		</div>
+	<script type="importmap">
+			{
+				"imports": {
+					"three": "https://unpkg.com/three@0.138.0/build/three.module.js",
+					"three/examples/jsm/controls/OrbitControls.js": "https://unpkg.com/three@0.138.0/examples/jsm/controls/OrbitControls.js",
+					"three/examples/jsm/lines/LineMaterial.js": "https://unpkg.com/three@0.138.0/examples/jsm/lines/LineMaterial.js",
+					"three/examples/jsm/lines/Line2.js": "https://unpkg.com/three@0.138.0/examples/jsm/lines/Line2.js",
+					"three/examples/jsm/lines/LineSegmentsGeometry.js": "https://unpkg.com/three@0.138.0/examples/jsm/lines/LineSegmentsGeometry.js",
+					"@tweenjs/tween.js": "https://unpkg.com/@tweenjs/tween.js@18.6.4/dist/tween.esm.js",
+					"three/examples/jsm/renderers/CSS2DRenderer.js": "https://unpkg.com/three@0.138.0/examples/jsm/renderers/CSS2DRenderer.js"
+				}
+			}
+		</script>
+		<script type="module" src="/main.js"></script>
+	</body>
+</html>
